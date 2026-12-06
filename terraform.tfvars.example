@@ -1,0 +1,19 @@
+# Copy this file to terraform.tfvars and populate your own sandbox GCP project ID.
+# Never commit terraform.tfvars with real production identifiers or credentials.
+
+project_id = "your-sandbox-gcp-project-id"
+region     = "us-west1"
+zone       = "us-west1-b"
+
+# Optional overrides (defaults match GSP313 specifications)
+network_name            = "default"
+nlb_instance_names      = ["web1", "web2", "web3"]
+nlb_machine_type        = "e2-small"
+http_lb_machine_type    = "e2-medium"
+http_lb_mig_target_size = 2
+
+labels = {
+  managed_by  = "terraform"
+  environment = "sandbox"
+  scenario    = "gsp313-load-balancing"
+}

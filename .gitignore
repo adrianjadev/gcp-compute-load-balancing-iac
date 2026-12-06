@@ -1,0 +1,32 @@
+# Terraform local state, cache, and sensitive variable files
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfvars
+!terraform.tfvars.example
+
+# Credentials, keys, and local environment secrets
+*.json
+*.pem
+*.key
+.env
+.env.*
+
+# Python bytecode & local virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

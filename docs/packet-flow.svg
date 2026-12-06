@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" role="img" aria-label="Animated Network and Packet Flow for GCP Regional L4 Network Load Balancer and Global L7 HTTP Load Balancer">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #f0f6fc; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #8b949e; }
+      .zone-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.3px; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #f0f6fc; }
+      .card-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #9fb3c8; }
+      .legend-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #c9d1d9; }
+      .flow-l4 { fill: none; stroke: #38bdf8; stroke-width: 2.2; stroke-dasharray: 8 6; animation: dashMove 1.4s linear infinite; }
+      .flow-l7 { fill: none; stroke: #34d399; stroke-width: 2.2; stroke-dasharray: 8 6; animation: dashMove 1.4s linear infinite; }
+      .flow-hc { fill: none; stroke: #c084fc; stroke-width: 1.8; stroke-dasharray: 5 5; animation: dashMove 1.8s linear infinite; }
+      .pulse-l4 { animation: pulseCyan 2.4s ease-in-out infinite; }
+      .pulse-l7 { animation: pulseEmerald 2.4s ease-in-out infinite; }
+      @keyframes dashMove {
+        from { stroke-dashoffset: 28; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes pulseCyan {
+        0%, 100% { stroke-opacity: 0.65; }
+        50% { stroke-opacity: 1; }
+      }
+      @keyframes pulseEmerald {
+        0%, 100% { stroke-opacity: 0.65; }
+        50% { stroke-opacity: 1; }
+      }
+    </style>
+
+    <filter id="glowCyan" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowPurple" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Motion paths -->
+    <path id="p_l4_main" d="M 190 190 L 300 190 L 490 190 L 670 190"/>
+    <path id="p_l4_w1" d="M 810 190 C 845 190, 855 128, 895 128"/>
+    <path id="p_l4_w2" d="M 810 190 L 895 190"/>
+    <path id="p_l4_w3" d="M 810 190 C 845 190, 855 252, 895 252"/>
+    <path id="p_l4_hc" d="M 555 262 L 555 226"/>
+
+    <path id="p_l7_main" d="M 190 450 L 300 450 L 475 450 L 650 450 L 795 450"/>
+    <path id="p_l7_m1" d="M 845 450 C 868 450, 875 437, 895 437"/>
+    <path id="p_l7_m2" d="M 845 450 C 868 450, 875 499, 895 499"/>
+    <path id="p_l7_probe" d="M 190 548 L 786 548 L 786 486"/>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="0" y="0" width="1160" height="660" rx="14"/>
+
+  <!-- Header -->
+  <text class="title" x="32" y="38">GCP Compute Engine Load Balancing — Animated Packet Flow (GSP313)</text>
+  <text class="subtitle" x="32" y="58">Comparing Regional L4 Passthrough Network Load Balancer (Maglev / Target Pool) vs. Global L7 Proxy HTTP Application Load Balancer (GFE / MIG)</text>
+
+  <!-- Legend -->
+  <g transform="translate(650, 26)">
+    <rect x="0" y="0" width="480" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+    <circle cx="18" cy="16" r="5" fill="#38bdf8"/>
+    <text class="legend-txt" x="30" y="20">L4 Passthrough TCP:80</text>
+    <circle cx="182" cy="16" r="5" fill="#34d399"/>
+    <text class="legend-txt" x="194" y="20">L7 GFE HTTP Proxy</text>
+    <circle cx="328" cy="16" r="5" fill="#c084fc"/>
+    <text class="legend-txt" x="340" y="20">Health Probes</text>
+  </g>
+
+ 
+  <g>
+    <!-- Internet Client (L4) -->
+    <rect x="30" y="150" width="160" height="80" rx="10" fill="#161b22" stroke="#38bdf8" stroke-width="1.8"/>
+    <text class="card-title" x="48" y="176">Internet Client</text>
+    <text class="card-sub" x="48" y="196">curl http://NLB_IP</text>
+    <text class="card-sub" x="48" y="213">Client Src IP kept</text>
+
+    <!-- Internet Client (L7) -->
+    <rect x="30" y="410" width="160" height="80" rx="10" fill="#161b22" stroke="#34d399" stroke-width="1.8"/>
+    <text class="card-title" x="48" y="436">Internet Client</text>
+    <text class="card-sub" x="48" y="456">GET http://HTTP_IP/</text>
+    <text class="card-sub" x="48" y="473">Terminated at GFE</text>
+
+    <!-- Google Health Checkers -->
+    <rect x="30" y="512" width="160" height="72" rx="10" fill="#1f1630" stroke="#c084fc" stroke-width="1.6"/>
+    <text class="card-title" x="44" y="536">Google Probers</text>
+    <text class="card-sub" x="44" y="554">130.211.0.0/22</text>
+    <text class="card-sub" x="44" y="570">35.191.0.0/16</text>
+  </g>
+
+ 
+  <g>
+    <rect x="245" y="78" width="885" height="252" rx="12" fill="#0f172a" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text class="zone-title" x="264" y="102" fill="#38bdf8">TASKS 1 &amp; 2 — REGIONAL L4 PASSTHROUGH NETWORK LOAD BALANCER (us-west1 / default VPC)</text>
+
+    <!-- Flow lines -->
+    <use href="#p_l4_main" class="flow-l4"/>
+    <use href="#p_l4_w1" class="flow-l4"/>
+    <use href="#p_l4_w2" class="flow-l4"/>
+    <use href="#p_l4_w3" class="flow-l4"/>
+    <use href="#p_l4_hc" class="flow-hc"/>
+
+    <!-- Forwarding Rule + Static IP -->
+    <rect x="295" y="154" width="160" height="72" rx="9" fill="#0c2d48" stroke="#38bdf8" stroke-width="1.6" class="pulse-l4"/>
+    <text class="card-title" x="310" y="178">Forwarding Rule</text>
+    <text class="card-sub" x="310" y="196">www-rule (TCP:80)</text>
+    <text class="card-sub" x="310" y="212">IP: network-lb-ip-1</text>
+
+    <!-- Target Pool -->
+    <rect x="485" y="154" width="145" height="72" rx="9" fill="#0c2d48" stroke="#38bdf8" stroke-width="1.6"/>
+    <text class="card-title" x="502" y="178">Target Pool</text>
+    <text class="card-sub" x="502" y="196">www-pool</text>
+    <text class="card-sub" x="502" y="212">region: us-west1</text>
+
+    <!-- Legacy HTTP Health Check -->
+    <rect x="475" y="262" width="165" height="52" rx="8" fill="#1f1630" stroke="#c084fc" stroke-width="1.4"/>
+    <text class="card-title" x="490" y="283">Legacy Health Check</text>
+    <text class="card-sub" x="490" y="300">basic-check (HTTP:80)</text>
+
+    <!-- Firewall Rule -->
+    <rect x="665" y="154" width="145" height="72" rx="9" fill="#2d1b12" stroke="#fb923c" stroke-width="1.6"/>
+    <text class="card-title" x="679" y="177">VPC Firewall</text>
+    <text class="card-sub" x="679" y="194">www-firewall-...</text>
+    <text class="card-sub" x="679" y="210">tag: network-lb-tag</text>
+
+    <!-- Web VMs -->
+    <rect x="895" y="104" width="210" height="48" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+    <text class="card-title" x="912" y="124">web1 (e2-small · debian-12)</text>
+    <text class="card-sub" x="912" y="140">Apache :80 → Web Server: web1</text>
+
+    <rect x="895" y="166" width="210" height="48" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+    <text class="card-title" x="912" y="186">web2 (e2-small · debian-12)</text>
+    <text class="card-sub" x="912" y="202">Apache :80 → Web Server: web2</text>
+
+    <rect x="895" y="228" width="210" height="48" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+    <text class="card-title" x="912" y="248">web3 (e2-small · debian-12)</text>
+    <text class="card-sub" x="912" y="264">Apache :80 → Web Server: web3</text>
+
+    <!-- Animated L4 Packets -->
+    <circle r="5.5" fill="#38bdf8" filter="url(#glowCyan)">
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0s">
+        <mpath href="#p_l4_main"/>
+      </animateMotion>
+    </circle>
+    <circle r="5.5" fill="#38bdf8" filter="url(#glowCyan)">
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s">
+        <mpath href="#p_l4_main"/>
+      </animateMotion>
+    </circle>
+    <circle r="4.8" fill="#7dd3fc" filter="url(#glowCyan)">
+      <animateMotion dur="1.5s" repeatCount="indefinite" begin="0.2s">
+        <mpath href="#p_l4_w1"/>
+      </animateMotion>
+    </circle>
+    <circle r="4.8" fill="#7dd3fc" filter="url(#glowCyan)">
+      <animateMotion dur="1.5s" repeatCount="indefinite" begin="0.7s">
+        <mpath href="#p_l4_w2"/>
+      </animateMotion>
+    </circle>
+    <circle r="4.8" fill="#7dd3fc" filter="url(#glowCyan)">
+      <animateMotion dur="1.5s" repeatCount="indefinite" begin="1.2s">
+        <mpath href="#p_l4_w3"/>
+      </animateMotion>
+    </circle>
+    <circle r="4.2" fill="#c084fc" filter="url(#glowPurple)">
+      <animateMotion dur="1.6s" repeatCount="indefinite" begin="0.4s">
+        <mpath href="#p_l4_hc"/>
+      </animateMotion>
+    </circle>
+  </g>
+
+ 
+  <g>
+    <rect x="245" y="348" width="885" height="282" rx="12" fill="#0b1a16" stroke="#16503f" stroke-width="1.5"/>
+    <text class="zone-title" x="264" y="372" fill="#34d399">TASK 3 — GLOBAL L7 EXTERNAL HTTP APPLICATION LOAD BALANCER (GFE / MIG)</text>
+
+    <!-- Flow lines -->
+    <use href="#p_l7_main" class="flow-l7"/>
+    <use href="#p_l7_m1" class="flow-l7"/>
+    <use href="#p_l7_m2" class="flow-l7"/>
+    <use href="#p_l7_probe" class="flow-hc"/>
+
+    <!-- Global Forwarding Rule + IP -->
+    <rect x="270" y="414" width="150" height="72" rx="9" fill="#063b2d" stroke="#34d399" stroke-width="1.6" class="pulse-l7"/>
+    <text class="card-title" x="283" y="437">Global IP &amp; Rule</text>
+    <text class="card-sub" x="283" y="454">lb-ipv4-1 :80</text>
+    <text class="card-sub" x="283" y="470">http-content-rule</text>
+
+    <!-- Target Proxy + URL Map -->
+    <rect x="440" y="414" width="150" height="72" rx="9" fill="#063b2d" stroke="#34d399" stroke-width="1.6"/>
+    <text class="card-title" x="453" y="437">GFE Proxy + Map</text>
+    <text class="card-sub" x="453" y="454">http-lb-proxy</text>
+    <text class="card-sub" x="453" y="470">web-map-http</text>
+
+    <!-- Backend Service -->
+    <rect x="608" y="414" width="102" height="72" rx="9" fill="#063b2d" stroke="#34d399" stroke-width="1.6"/>
+    <text class="card-title" x="618" y="437">Backend Svc</text>
+    <text class="card-sub" x="618" y="454">port: http</text>
+    <text class="card-sub" x="618" y="470">http-basic</text>
+
+    <!-- Health Check Firewall -->
+    <rect x="728" y="414" width="118" height="72" rx="9" fill="#2d1b12" stroke="#fb923c" stroke-width="1.6"/>
+    <text class="card-title" x="738" y="437">HC Firewall</text>
+    <text class="card-sub" x="738" y="454">fw-allow-...</text>
+    <text class="card-sub" x="738" y="470">allow-hc tag</text>
+
+    <!-- MIG Group Box -->
+    <rect x="880" y="384" width="235" height="228" rx="10" fill="#111827" stroke="#6366f1" stroke-dasharray="5 4" stroke-width="1.4"/>
+    <text class="card-sub" x="894" y="402" fill="#a5b4fc">MIG: lb-backend-group (us-west1-b)</text>
+
+    <rect x="895" y="412" width="205" height="50" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+    <text class="card-title" x="910" y="432">lb-backend-group-xxxx</text>
+    <text class="card-sub" x="910" y="449">e2-medium · Apache :80</text>
+
+    <rect x="895" y="474" width="205" height="50" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+    <text class="card-title" x="910" y="494">lb-backend-group-yyyy</text>
+    <text class="card-sub" x="910" y="511">e2-medium · Apache :80</text>
+
+    <rect x="895" y="540" width="205" height="54" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.3"/>
+    <text class="card-title" x="910" y="562">Instance Template</text>
+    <text class="card-sub" x="910" y="579">lb-backend-template</text>
+
+    <!-- Global Health Check Pill -->
+    <rect x="440" y="564" width="265" height="44" rx="8" fill="#1f1630" stroke="#c084fc" stroke-width="1.4"/>
+    <text class="card-title" x="454" y="584">Global Health Check: http-basic-check</text>
+    <text class="card-sub" x="454" y="599">HTTP GET / :80 from GFE probe ranges</text>
+
+    <!-- Animated L7 Packets -->
+    <circle r="5.5" fill="#34d399" filter="url(#glowGreen)">
+      <animateMotion dur="2.6s" repeatCount="indefinite" begin="0s">
+        <mpath href="#p_l7_main"/>
+      </animateMotion>
+    </circle>
+    <circle r="5.5" fill="#34d399" filter="url(#glowGreen)">
+      <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.3s">
+        <mpath href="#p_l7_main"/>
+      </animateMotion>
+    </circle>
+    <circle r="4.8" fill="#6ee7b7" filter="url(#glowGreen)">
+      <animateMotion dur="1.4s" repeatCount="indefinite" begin="0.3s">
+        <mpath href="#p_l7_m1"/>
+      </animateMotion>
+    </circle>
+    <circle r="4.8" fill="#6ee7b7" filter="url(#glowGreen)">
+      <animateMotion dur="1.4s" repeatCount="indefinite" begin="1.0s">
+        <mpath href="#p_l7_m2"/>
+      </animateMotion>
+    </circle>
+    <circle r="4.5" fill="#c084fc" filter="url(#glowPurple)">
+      <animateMotion dur="2.8s" repeatCount="indefinite" begin="0.2s">
+        <mpath href="#p_l7_probe"/>
+      </animateMotion>
+    </circle>
+  </g>
+</svg>
